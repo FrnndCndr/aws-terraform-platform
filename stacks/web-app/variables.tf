@@ -92,6 +92,24 @@ variable "site_price_class" {
   default     = "PriceClass_100"
 }
 
+variable "site_spa_path_prefixes" {
+  type        = list(string)
+  description = "Path prefixes of the site whose routes are resolved in the browser."
+  default     = []
+}
+
+variable "site_page_paths" {
+  type        = list(string)
+  description = "Directories of the site that hold a page; any other extensionless path is served the not found page."
+  default     = []
+}
+
+variable "site_not_found_path" {
+  type        = string
+  description = "Object served for paths that match no page when site_page_paths is not empty."
+  default     = "/404.html"
+}
+
 variable "dns_zone_name" {
   type        = string
   description = "Route 53 zone of the custom domain, created by the dns-zone stack."
