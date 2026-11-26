@@ -9,21 +9,21 @@
 | `aws_profile` | `string` | Sí | — | Perfil de la AWS CLI de la cuenta del cliente. |
 | `region` | `string` | No | `us-east-1` | Región del provider. Route 53 es global. |
 | `project` | `string` | No | `aws-terraform-platform` | Valor del tag `project`. |
-| `domain_name` | `string` | Sí | — | Dominio del cliente, por ejemplo `ejemplo.cl`. |
+| `domain_name` | `string` | Sí | — | Nombre de la zona: el dominio del cliente, por ejemplo `ejemplo.cl`, o un subdominio delegado, por ejemplo `dev.ejemplo.cl`. |
 
 ## Salidas
 
 | Nombre | Descripción |
 |---|---|
 | `zone_id` | Identificador de la zona. |
-| `name_servers` | Los cuatro servidores de nombres que se cargan en el registrador. |
+| `name_servers` | Los cuatro servidores de nombres que se cargan en el registrador, o como registros `NS` en el DNS del dominio si la zona es un subdominio. |
 
 ## Uso
 
 ```
 terraform -chdir=stacks/dns-zone init \
   -backend-config="bucket=<bucket del state>" \
-  -backend-config="key=<product>/dns-zone/terraform.tfstate" \
+  -backend-config="key=<product>/dns-zone/<zona>/terraform.tfstate" \
   -backend-config="region=<region>" \
   -backend-config="profile=<aws_profile>"
 
