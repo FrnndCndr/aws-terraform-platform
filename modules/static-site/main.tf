@@ -61,7 +61,11 @@ resource "aws_cloudfront_function" "rewrite_index" {
   name    = "cff-${var.product}-rewrite-index-${var.environment}"
   runtime = "cloudfront-js-2.0"
   publish = true
-  code    = file("${path.module}/functions/rewrite-index.js")
+  code = templatefile("${path.module}/functions/rewrite-index.js.tftpl", {
+    prefixes  = jsonencode(var.spa_path_prefixes)
+    pages     = jsonencode(var.page_paths)
+    not_found = jsonencode(var.not_found_path)
+  })
 }
 
 resource "aws_cloudfront_distribution" "site" {
@@ -142,6 +146,24 @@ data "aws_iam_policy_document" "site_bucket" {
     effect    = "Allow"
     actions   = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.site.arn}/*"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudfront.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceArn"
+      values   = [aws_cloudfront_distribution.site.arn]
+    }
+  }
+
+  statement {
+    sid       = "AllowCloudFrontList"
+    effect    = "Allow"
+    actions   = ["s3:ListBucket"]
+    resources = [aws_s3_bucket.site.arn]
 
     principals {
       type        = "Service"
