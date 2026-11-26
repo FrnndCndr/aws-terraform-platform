@@ -14,6 +14,9 @@
 | `api_origin_domain_name` | `string` | No | `null` | Nombre DNS del backend. Si se indica, se crea el enrutamiento de la API. |
 | `api_path_pattern` | `string` | No | `/api/*` | Patrón de ruta que se envía al backend. |
 | `api_origin_protocol_policy` | `string` | No | `https-only` | Protocolo hacia el backend: `https-only` o `http-only`. |
+| `page_paths` | `list(string)` | No | `[]` | Páginas de primer nivel del sitio, por ejemplo `["/panel/", "/login/"]`. Con la lista no vacía, toda ruta sin extensión que no sea la raíz, ni un prefijo de `spa_path_prefixes`, ni una de estas páginas sirve `not_found_path`. Cada elemento empieza y termina con `/` y no puede ser `/`. Vacía, no cambia nada. |
+| `not_found_path` | `string` | No | `/404.html` | Archivo del sitio que se sirve para las rutas desconocidas cuando `page_paths` no está vacía. Empieza con `/`. |
+| `spa_path_prefixes` | `list(string)` | No | `[]` | Prefijos de ruta que se resuelven en el navegador: una ruta sin extensión que empieza con uno de ellos sirve `<prefijo>index.html`. Cada prefijo empieza y termina con `/` y no puede ser `/`. Por ejemplo `["/c/"]`. |
 
 ## Salidas
 
@@ -53,5 +56,17 @@ module "static_site" {
   product                = "ejemplo"
   environment            = "dev"
   api_origin_domain_name = module.api_gateway.endpoint_domain_name
+}
+```
+
+Con páginas públicas en `/c/<slug>` que se resuelven en el navegador:
+
+```hcl
+module "static_site" {
+  source = "../../modules/static-site"
+
+  product           = "ejemplo"
+  environment       = "prod"
+  spa_path_prefixes = ["/c/"]
 }
 ```
