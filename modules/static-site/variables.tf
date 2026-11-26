@@ -70,3 +70,36 @@ variable "api_origin_protocol_policy" {
     error_message = "api_origin_protocol_policy must be http-only or https-only."
   }
 }
+
+variable "spa_path_prefixes" {
+  type        = list(string)
+  description = "Path prefixes whose routes are resolved in the browser. Any extensionless path under a prefix is served the prefix index.html."
+  default     = []
+
+  validation {
+    condition     = alltrue([for p in var.spa_path_prefixes : startswith(p, "/") && endswith(p, "/") && p != "/"])
+    error_message = "Each spa_path_prefixes entry must start and end with / and cannot be / alone."
+  }
+}
+
+variable "page_paths" {
+  type        = list(string)
+  description = "Directories of the site that hold a page. When not empty, any other extensionless path outside spa_path_prefixes is served not_found_path."
+  default     = []
+
+  validation {
+    condition     = alltrue([for p in var.page_paths : startswith(p, "/") && endswith(p, "/") && p != "/"])
+    error_message = "Each page_paths entry must start and end with / and cannot be / alone."
+  }
+}
+
+variable "not_found_path" {
+  type        = string
+  description = "Object served for extensionless paths that match no page when page_paths is not empty."
+  default     = "/404.html"
+
+  validation {
+    condition     = startswith(var.not_found_path, "/")
+    error_message = "not_found_path must start with /."
+  }
+}
