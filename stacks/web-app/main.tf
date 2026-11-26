@@ -47,6 +47,9 @@ module "static_site" {
   certificate_arn        = local.custom_domain ? module.site_certificate[0].certificate_arn : null
   dns_zone_id            = local.custom_domain ? data.aws_route53_zone.site[0].zone_id : null
   api_origin_domain_name = module.api_gateway.endpoint_domain_name
+  spa_path_prefixes      = var.site_spa_path_prefixes
+  page_paths             = var.site_page_paths
+  not_found_path         = var.site_not_found_path
 }
 
 module "ecr" {
