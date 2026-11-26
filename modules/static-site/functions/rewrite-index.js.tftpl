@@ -1,0 +1,40 @@
+var spaPrefixes = ${prefixes};
+var pagePaths = ${pages};
+var notFoundPath = ${not_found};
+
+var fileExtension = /\.(html|htm|txt|json|xml|js|mjs|map|css|png|jpg|jpeg|gif|svg|webp|avif|ico|woff|woff2|ttf|otf|eot|webmanifest|pdf|mp4|webm|wasm)$/i;
+
+function handler(event) {
+  var request = event.request;
+  var uri = request.uri;
+
+  if (fileExtension.test(uri.split('/').pop())) {
+    return request;
+  }
+
+  for (var i = 0; i < spaPrefixes.length; i++) {
+    if (uri.startsWith(spaPrefixes[i]) || uri + '/' === spaPrefixes[i]) {
+      request.uri = spaPrefixes[i] + 'index.html';
+      return request;
+    }
+  }
+
+  if (pagePaths.length === 0) {
+    if (uri.endsWith('/')) {
+      request.uri = uri + 'index.html';
+      return request;
+    }
+
+    request.uri = uri + '/index.html';
+    return request;
+  }
+
+  if (uri === '/') {
+    request.uri = '/index.html';
+    return request;
+  }
+
+  var dir = uri.endsWith('/') ? uri : uri + '/';
+  request.uri = pagePaths.indexOf(dir) !== -1 ? dir + 'index.html' : notFoundPath;
+  return request;
+}
