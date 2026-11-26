@@ -30,6 +30,9 @@
 |---|---|---|---|---|
 | `site_force_destroy` | `bool` | No | `false` | Permite destruir el bucket del sitio aunque tenga archivos. |
 | `site_price_class` | `string` | No | `PriceClass_100` | Conjunto de ubicaciones de CloudFront. |
+| `site_spa_path_prefixes` | `list(string)` | No | `[]` | Prefijos de ruta del sitio que se resuelven en el navegador, por ejemplo `["/c/"]`. Ver `docs/modules/static-site/design.md`. |
+| `site_page_paths` | `list(string)` | No | `[]` | Páginas de primer nivel del sitio. Con la lista no vacía, las rutas desconocidas sirven `site_not_found_path`. Ver `docs/modules/static-site/design.md`. |
+| `site_not_found_path` | `string` | No | `/404.html` | Página 404 del sitio, usada solo con `site_page_paths` no vacía. |
 | `dns_zone_name` | `string` | No | `null` | Zona de Route 53 del dominio, creada por el stack `dns-zone`. |
 | `site_domain_name` | `string` | No | `null` | Dominio del sitio en este entorno, por ejemplo `dev.ejemplo.cl`. Requiere `dns_zone_name`. Sin él, se usa el dominio de CloudFront. |
 
